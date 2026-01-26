@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'note_model.dart';
 import 'note_provider.dart';
 import 'search_provider.dart';
@@ -12,8 +14,8 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final notesAsync = ref.watch(notesProvider); // ambil semua note
-    final searchQuery = ref.watch(searchProvider); // search query
+    final notesAsync = ref.watch(notesProvider);
+    final searchQuery = ref.watch(searchProvider);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF6F7FB),
@@ -23,6 +25,12 @@ class HomeScreen extends ConsumerWidget {
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
         elevation: 0,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () => _confirmLogout(context),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.indigo,
@@ -32,7 +40,7 @@ class HomeScreen extends ConsumerWidget {
             context,
             MaterialPageRoute(builder: (_) => const AddNoteScreen()),
           );
-          ref.invalidate(notesProvider); // refresh list setelah tambah
+          ref.invalidate(notesProvider);
         },
       ),
       body: Padding(
@@ -46,12 +54,11 @@ class HomeScreen extends ConsumerWidget {
             Expanded(
               child: notesAsync.when(
                 data: (notes) {
-                  // filter note sesuai search
-                  final filteredNotes = notes
-                      .where((n) =>
-                          n.title.toLowerCase().contains(searchQuery.toLowerCase()) ||
-                          n.content.toLowerCase().contains(searchQuery.toLowerCase()))
-                      .toList();
+                  final filteredNotes = notes.where((n) {
+                    final query = searchQuery.toLowerCase();
+                    return n.title.toLowerCase().contains(query) ||
+                        n.content.toLowerCase().contains(query);
+                  }).toList();
 
                   if (filteredNotes.isEmpty) {
                     return const Center(
@@ -69,7 +76,8 @@ class HomeScreen extends ConsumerWidget {
                     },
                   );
                 },
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () =>
+                    const Center(child: CircularProgressIndicator()),
                 error: (e, _) => Center(child: Text(e.toString())),
               ),
             ),
@@ -79,10 +87,11 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  // Widget search bar
+  // Search bar
   Widget _searchBar(WidgetRef ref) {
     return TextField(
-      onChanged: (value) => ref.read(searchProvider.notifier).state = value,
+      onChanged: (value) =>
+          ref.read(searchProvider.notifier).state = value,
       decoration: InputDecoration(
         hintText: 'Cari catatan...',
         prefixIcon: const Icon(Icons.search),
@@ -96,7 +105,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  // Widget banner selamat datang
+  // Banner
   Widget _welcomeBanner() {
     return Container(
       width: double.infinity,
@@ -125,7 +134,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  // Widget note card (MODIFIKASI: Menggunakan data asli dari Model)
+  // Note card
   Widget _noteCard(BuildContext context, WidgetRef ref, Note note) {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
@@ -156,14 +165,12 @@ class HomeScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // MENAMPILKAN MATA KULIAH SESUAI DATA YANG DIINPUT
-                // Ganti .subject menjadi .category jika di model Anda namanya category
                 Text(
-                  "Mata Kuliah: ${note.subject}", 
+                  "Mata Kuliah: ${note.subject}",
                   style: const TextStyle(
-                    fontSize: 12, 
-                    fontWeight: FontWeight.bold, 
-                    color: Colors.indigo
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.indigo,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -190,14 +197,16 @@ class HomeScreen extends ConsumerWidget {
                   await Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (_) => EditNoteScreen(note: note)),
+                      builder: (_) => EditNoteScreen(note: note),
+                    ),
                   );
                   ref.invalidate(notesProvider);
                 },
               ),
               IconButton(
                 icon: const Icon(Icons.delete, color: Colors.red),
-                onPressed: () => _confirmDelete(context, ref, note.id),
+                onPressed: () =>
+                    _confirmDelete(context, ref, note.id),
               ),
             ],
           ),
@@ -206,8 +215,9 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  // Dialog konfirmasi delete
-  void _confirmDelete(BuildContext context, WidgetRef ref, int noteId) {
+  // Delete dialog
+  void _confirmDelete(
+      BuildContext context, WidgetRef ref, int noteId) {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
@@ -224,7 +234,7 @@ class HomeScreen extends ConsumerWidget {
             ),
             onPressed: () async {
               await ref.read(noteServiceProvider).deleteNote(noteId);
-              ref.invalidate(notesProvider); // refresh list
+              ref.invalidate(notesProvider);
               if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Hapus'),
@@ -233,4 +243,31 @@ class HomeScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+// ================= LOGOUT CONFIRMATION =================
+void _confirmLogout(BuildContext context) {
+  showDialog(
+    context: context,
+    builder: (_) => AlertDialog(
+      title: const Text('Logout'),
+      content: const Text('Apakah Anda yakin ingin logout?'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Batal'),
+        ),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.red,
+          ),
+          onPressed: () async {
+            Navigator.pop(context);
+            await Supabase.instance.client.auth.signOut();
+          },
+          child: const Text('Logout'),
+        ),
+      ],
+    ),
+  );
 }

@@ -7,5 +7,6 @@ final noteServiceProvider = Provider<NoteService>((ref) {
 });
 
 final notesProvider = FutureProvider<List<Note>>((ref) async {
-  return ref.read(noteServiceProvider).fetchNotes();
+  final service = ref.read(noteServiceProvider);
+  return service.fetchNotes();
 });
