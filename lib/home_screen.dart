@@ -8,7 +8,7 @@ import 'search_provider.dart';
 import 'add_note_screen.dart';
 import 'edit_note_screen.dart';
 
-// HomeScreen dengan CRUD & Search
+
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -34,6 +34,7 @@ class HomeScreen extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.indigo,
+        foregroundColor: Colors.white,
         child: const Icon(Icons.add),
         onPressed: () async {
           await Navigator.push(
@@ -87,7 +88,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  // Search bar
+  
   Widget _searchBar(WidgetRef ref) {
     return TextField(
       onChanged: (value) =>
@@ -105,7 +106,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  // Banner
+
   Widget _welcomeBanner() {
     return Container(
       width: double.infinity,
@@ -134,7 +135,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  // Note card
+
   Widget _noteCard(BuildContext context, WidgetRef ref, Note note) {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
@@ -215,7 +216,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  // Delete dialog
+
   void _confirmDelete(
       BuildContext context, WidgetRef ref, int noteId) {
     showDialog(
@@ -245,7 +246,7 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-// ================= LOGOUT CONFIRMATION =================
+
 void _confirmLogout(BuildContext context) {
   showDialog(
     context: context,

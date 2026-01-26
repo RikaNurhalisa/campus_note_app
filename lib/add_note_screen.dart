@@ -22,7 +22,7 @@ class _AddNoteScreenState extends ConsumerState<AddNoteScreen> {
     super.initState();
     titleController = TextEditingController();
     contentController = TextEditingController();
-    selectedSubject = subjectList.first; // default aman
+    selectedSubject = subjectList.first;
   }
 
   @override
@@ -75,6 +75,7 @@ class _AddNoteScreenState extends ConsumerState<AddNoteScreen> {
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.indigo,
+                  foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -88,7 +89,7 @@ class _AddNoteScreenState extends ConsumerState<AddNoteScreen> {
     );
   }
 
-  // ================= INPUT FIELD =================
+  
   Widget _inputField({
     required TextEditingController controller,
     required String label,
@@ -110,7 +111,7 @@ class _AddNoteScreenState extends ConsumerState<AddNoteScreen> {
     );
   }
 
-  // ================= DROPDOWN =================
+ 
   Widget _subjectDropdown() {
     return DropdownButtonFormField<String>(
       value: selectedSubject,
@@ -139,7 +140,6 @@ class _AddNoteScreenState extends ConsumerState<AddNoteScreen> {
     );
   }
 
-  // ================= SAVE =================
   Future<void> _saveNote() async {
     if (titleController.text.isEmpty ||
         contentController.text.isEmpty ||

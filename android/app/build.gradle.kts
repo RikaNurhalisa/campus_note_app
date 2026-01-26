@@ -5,6 +5,10 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+dependencies {
+    implementation("com.google.android.material:material:1.11.0")
+}
+
 android {
     namespace = "com.example.campus_note_app"
     compileSdk = flutter.compileSdkVersion

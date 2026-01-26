@@ -25,8 +25,8 @@ class Note {
   Map<String, dynamic> toMap() {
     return {
       'title': title,
-      'content': content, // ✅ BENAR
-      'subject': subject, // ✅ BENAR
+      'content': content, 
+      'subject': subject, 
     };
   }
 }

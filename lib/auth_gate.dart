@@ -14,11 +14,11 @@ class AuthGate extends StatelessWidget {
         final session = Supabase.instance.client.auth.currentSession;
 
         if (session != null) {
-          // ✅ SUDAH LOGIN
+          
           return const HomeScreen();
         }
 
-        // ❌ BELUM LOGIN
+        
         return const LoginScreen();
       },
     );

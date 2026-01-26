@@ -4,7 +4,7 @@ import 'note_model.dart';
 class NoteService {
   final SupabaseClient _supabase = Supabase.instance.client;
 
-  // ================= FETCH =================
+
   Future<List<Note>> fetchNotes() async {
     final user = _supabase.auth.currentUser;
     if (user == null) return [];
@@ -18,7 +18,7 @@ class NoteService {
     return (data as List).map((e) => Note.fromMap(e)).toList();
   }
 
-  // ================= ADD =================
+
   Future<void> addNote(
     String title,
     String content,
@@ -35,7 +35,7 @@ class NoteService {
     });
   }
 
-  // ================= UPDATE (INI YANG KURANG) =================
+  
   Future<void> updateNote(
     int id,
     String title,
@@ -49,7 +49,7 @@ class NoteService {
     }).eq('id', id);
   }
 
-  // ================= DELETE =================
+  
   Future<void> deleteNote(int id) async {
     await _supabase.from('notes').delete().eq('id', id);
   }

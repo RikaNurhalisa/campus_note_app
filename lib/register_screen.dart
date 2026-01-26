@@ -28,7 +28,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         const SnackBar(content: Text('Registrasi berhasil, silakan login')),
       );
 
-      Navigator.pop(context); // kembali ke login
+      Navigator.pop(context);
     } on AuthException catch (e) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(e.message)));

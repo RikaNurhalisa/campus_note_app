@@ -1,8 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application
-        android:label="campus_note_app"
-        android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+<application
+    android:name="${applicationName}"
+    android:label="campus_note_app"
+    android:icon="@mipmap/ic_launcher"
+    android:theme="@style/Theme.CampusNoteApp">
         <activity
             android:name=".MainActivity"
             android:exported="true"

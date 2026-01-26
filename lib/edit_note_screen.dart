@@ -27,7 +27,7 @@ class _EditNoteScreenState extends ConsumerState<EditNoteScreen> {
     titleController = TextEditingController(text: widget.note.title);
     contentController = TextEditingController(text: widget.note.content);
 
-    // 🔥 ANTI RED SCREEN
+
     if (subjectList.contains(widget.note.subject)) {
       selectedSubject = widget.note.subject;
     } else {
@@ -84,6 +84,7 @@ class _EditNoteScreenState extends ConsumerState<EditNoteScreen> {
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.indigo,
+                  foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -97,7 +98,7 @@ class _EditNoteScreenState extends ConsumerState<EditNoteScreen> {
     );
   }
 
-  // ================= INPUT FIELD =================
+
   Widget _inputField({
     required TextEditingController controller,
     required String label,
@@ -119,7 +120,7 @@ class _EditNoteScreenState extends ConsumerState<EditNoteScreen> {
     );
   }
 
-  // ================= DROPDOWN =================
+  
   Widget _subjectDropdown() {
     return DropdownButtonFormField<String>(
       value: selectedSubject,
@@ -148,7 +149,7 @@ class _EditNoteScreenState extends ConsumerState<EditNoteScreen> {
     );
   }
 
-  // ================= SAVE =================
+  
   Future<void> _saveNote() async {
     if (titleController.text.isEmpty ||
         contentController.text.isEmpty ||
